@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f14">
 <title>AI Trading Pro</title>
 <style>
 :root{color-scheme:dark}
@@ -125,7 +127,7 @@ function profile(c){
   return {poc:lo+(poc+.5)*step,vah:lo+(r+1)*step,val:lo+l*step};
 }
 async function analyze(){
-  const s=$('sym').value.trim().toUpperCase(); $('anOut').textContent='در حال تحلیل...';
+  let s=$('sym').value.trim().toUpperCase(); if(!s.endsWith('USDT'))s+='USDT'; $('anOut').textContent='در حال تحلیل...';
   try{
     let html='';
     for(const tf of ['4h','1h','15m','5m']){
